@@ -7,7 +7,7 @@
 <meta name="description" content="사람을 뽑는 대신, 일을 맡아서 해내는 AI. 뷰티 브랜드의 주니어 마케터 에이전트 애드윈 사전 신청.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="애드윈 | 뷰티 브랜드의 주니어 마케터 에이전트">
-<meta property="og:description" content="카카오톡으로 맡기면 10일마다 광고 소재 약 20장과 경쟁 광고 조사, 결과 보고서를 받아 보십니다.">
+<meta property="og:description" content="주니어 마케터를 고용한 경험을 느껴 보세요. 광고 계획부터 소재 제작, 컨펌, 등록, 결과 보고까지 맡아서 합니다.">
 <meta property="og:image" content="https://starlike2you.github.io/adwin/img/A1.jpg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
@@ -227,11 +227,6 @@ form .btn{width:100%;justify-content:center}
 /* 대화가 차례로 나타남 */
 @media (prefers-reduced-motion:no-preference){
   .thread > *:not(.bar){opacity:0;transform:translateY(8px);animation:pop .5s forwards}
-  .thread > :nth-child(2){animation-delay:.4s}
-  .thread > :nth-child(3){animation-delay:1.3s}
-  .thread > :nth-child(4){animation-delay:2.2s}
-  .thread > :nth-child(5){animation-delay:2.5s}
-  .thread > :nth-child(6){animation-delay:3.3s}
   @keyframes pop{to{opacity:1;transform:none}}
 }
 
@@ -242,6 +237,17 @@ form .btn{width:100%;justify-content:center}
 /* 단계 번호 */
 .frow .sn{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;align-items:center;justify-content:center;font-size:14px;font-weight:800}
 .doc .dr b{flex:1;font-weight:500;color:#3d4252}
+/* 고용 경험 대화 */
+.exp{font-size:clamp(19px,2vw,24px);font-weight:700;color:#fff;margin:0 0 12px;letter-spacing:-.02em}
+.thread .msg{font-size:14.5px;padding:10px 14px;margin-bottom:8px}
+.dsep{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;color:var(--gray);margin:14px 0 10px}
+.dsep::before,.dsep::after{content:"";flex:1;height:1px;background:var(--line)}
+.dsep:first-of-type{margin-top:0}
+.att{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:9px 14px;font-size:13.5px;font-weight:600;margin:0 0 8px;background:#fff}
+.att::before{content:"";width:16px;height:20px;border-radius:3px;background:var(--lav);border:1.5px solid var(--blue);flex:none}
+.thread .files{max-width:78%;margin:0 0 8px}
+.seen{font-size:12px;color:var(--gray);text-align:right;margin:-2px 4px 8px}
+
 /* 한 바퀴 */
 .loop{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:32px 0 0;padding:0;list-style:none}
 .loop li{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700}
@@ -317,9 +323,10 @@ footer{background:var(--night);color:#7d8296;font-size:14px;padding:28px 0;borde
     <div>
       <div class="chip"><b></b>뷰티 브랜드 전용 · 사전 신청 받는 중</div>
       <h1>사람을 뽑는 대신,<br>일을 맡아서<br>해내는 <em>AI 마케터.</em></h1>
-      <p class="lead">뷰티 브랜드의 주니어 마케터 에이전트, 애드윈입니다. 광고 소재 만들기부터 경쟁 광고 조사, 결과 보고서까지 맡아서 합니다.</p>
+      <p class="exp">주니어 마케터를 고용한 경험을 느껴 보세요.</p>
+      <p class="lead">뷰티 브랜드의 주니어 마케터 에이전트, 애드윈입니다. 먼저 광고 계획을 가져오고, 소재를 만들어 컨펌받고, 올린 뒤에는 데이터를 보고 보고합니다.</p>
       <ul class="facts">
-        <li><small>맡기는 방법</small>카카오톡 한 줄</li>
+        <li><small>함께 일하는 곳</small>카카오톡</li>
         <li><small>10일마다 받는 것</small>광고 소재 약 20장</li>
         <li><small>배울 것</small>없음</li>
       </ul>
@@ -327,21 +334,28 @@ footer{background:var(--night);color:#7d8296;font-size:14px;padding:28px 0;borde
       <div class="sub">1분이면 됩니다. 지금은 결제 없이 신청만 받습니다.</div>
     </div>
 
-    <div class="thread" aria-label="애드윈과 일하는 모습 예시">
+    <div class="thread" id="thread" aria-label="애드윈과 일하는 모습 예시">
       <div class="bar">
         <div class="ava">A</div>
         <div><div class="nm">애드윈</div><div class="rl">주니어 마케터</div></div>
         <div class="tag">카카오톡 대화 예시</div>
       </div>
-      <div class="msg me">이번 주는 클렌저 광고 소재가 필요해요.</div>
-      <div class="msg ad">네, 경쟁 브랜드 광고부터 살펴보고 소재를 만들어 드리겠습니다.</div>
+      <div class="dsep">1일 차</div>
+      <div class="msg ad">대표님, 이번 광고 계획 가져왔습니다. 경쟁 브랜드는 요즘 구매평을 앞세운 광고가 많습니다. 클렌저를 구매평 소재로 시험해 보면 어떨까요?</div>
+      <div class="att">광고 계획 · 경쟁 광고 조사</div>
+      <div class="msg me">좋아요, 그렇게 해 봐요.</div>
+      <div class="dsep">4일 차</div>
+      <div class="msg ad">소재 20장 만들었습니다. 컨펌 부탁드립니다.</div>
       <div class="files">
         <img src="../img/A1.jpg" alt="클렌저 광고 소재 예시 1">
         <img src="../img/C2.jpg" alt="클렌저 광고 소재 예시 2">
         <img src="../img/c_02_1.jpg" alt="뷰티 광고 소재 예시 3">
       </div>
-      <p class="fnote">광고 소재 20장 · 경쟁 광고 조사 1장</p>
-      <div class="msg ad">확인해 주시면 문구와 함께 정리해서 넘겨 드리겠습니다.</div>
+      <div class="msg me">3번만 빼고 올려 주세요.</div>
+      <div class="msg ad">네, 3번 빼고 광고로 등록했습니다.</div>
+      <div class="dsep">10일 차</div>
+      <div class="msg ad">결과 보고드립니다. 구매평 소재 반응이 가장 좋았습니다. 다음에는 구매평 소재를 더 만들어 비교해 보겠습니다.</div>
+      <div class="att" style="margin-bottom:0">10일 결과 보고서</div>
     </div>
   </div>
 </section>
@@ -349,43 +363,43 @@ footer{background:var(--night);color:#7d8296;font-size:14px;padding:28px 0;borde
 <section class="flow">
   <div class="wrap">
     <p class="eyebrow">이렇게 씁니다</p>
-    <h2>카톡 한 줄로 맡기고,<br>10일마다 결과물을 받습니다</h2>
+    <h2>먼저 계획을 가져오고,<br>컨펌받은 뒤에 움직입니다</h2>
     <p class="desc">조사, 제작, 등록, 보고가 따로 움직이지 않습니다. 10일을 한 바퀴로, 하나의 흐름으로 이어서 합니다.</p>
     <ol class="loop" aria-label="10일 한 바퀴">
-      <li class="me"><span>맡기기</span></li>
-      <li><span>경쟁 광고 조사</span></li>
+      <li><span>조사와 광고 계획</span></li>
+      <li class="me"><span>계획 확인</span></li>
       <li><span>소재와 문구 제작</span></li>
-      <li class="me"><span>확인</span></li>
+      <li class="me"><span>컨펌</span></li>
       <li><span>광고 등록</span></li>
-      <li><span>숫자 확인과 보고</span></li>
+      <li><span>데이터 분석과 보고</span></li>
     </ol>
     <p class="loopkey"><b style="background:var(--peach)"></b>대표님이 하는 일 &nbsp; <b style="background:var(--lav)"></b>애드윈이 하는 일</p>
 
     <div class="frow">
       <div>
-        <div class="day"><span class="sn">1</span>1일 차 <span class="who me">대표님이 하는 일</span></div>
-        <h3>카카오톡으로 이번에 할 일을 말씀합니다</h3>
-        <p>어떤 제품을 알리고 싶은지만 알려 주세요. 사람에게 맡기듯 말씀하시면 됩니다.</p>
+        <div class="day"><span class="sn">1</span>1일 차 <span class="who ad">애드윈이 하는 일</span></div>
+        <h3>경쟁 광고를 조사하고, 광고 계획을 먼저 가져옵니다</h3>
+        <p>무엇을 시킬지 고민하지 않으셔도 됩니다. 지금 게재 중인 경쟁 광고를 살펴보고, 이번에 무엇을 시험할지 먼저 제안합니다.</p>
       </div>
       <div class="mock"><span class="ex">예시</span>
-        <div class="msg me">이번에는 클렌저를 밀어 보고 싶어요.</div>
-        <div class="msg ad" style="margin-bottom:0">네, 경쟁 브랜드 광고부터 살펴보고 소재를 만들어 드리겠습니다.</div>
+        <div class="doc">
+          <div class="dt">경쟁 광고 조사와 광고 계획</div>
+          <div class="dr"><span>게재 중인 경쟁 광고</span><b>클렌저 광고를 브랜드별로 모음</b></div>
+          <div class="dr"><span>자주 쓰는 소구점</span><b>세안 후 당김, 구매평, 할인</b></div>
+          <div class="dr"><span>이번에 시험할 것</span><b>구매평을 앞세운 소재</b></div>
+        </div>
       </div>
     </div>
 
     <div class="frow">
       <div>
-        <div class="day"><span class="sn">2</span>2일 차부터 <span class="who ad">애드윈이 하는 일</span></div>
-        <h3>경쟁 브랜드의 광고를 조사합니다</h3>
-        <p>지금 게재 중인 경쟁 광고를 찾아보고, 우리 소재에 참고할 점을 한 장으로 정리합니다.</p>
+        <div class="day"><span class="sn">2</span>계획을 받으면 <span class="who me">대표님이 하는 일</span></div>
+        <h3>계획을 보고 방향만 정해 주세요</h3>
+        <p>좋다, 바꾸자, 이 제품으로 하자. 직원에게 말하듯 카카오톡으로 한마디면 됩니다.</p>
       </div>
       <div class="mock"><span class="ex">예시</span>
-        <div class="doc">
-          <div class="dt">경쟁 광고 조사</div>
-          <div class="dr"><span>게재 중인 경쟁 광고</span><b>클렌저 광고를 브랜드별로 모음</b></div>
-          <div class="dr"><span>자주 쓰는 소구점</span><b>세안 후 당김, 구매평, 할인</b></div>
-          <div class="dr"><span>우리가 참고할 점</span><b>구매평을 앞세운 소재부터 시험</b></div>
-        </div>
+        <div class="msg ad">클렌저를 구매평 소재로 시험해 보면 어떨까요?</div>
+        <div class="msg me" style="margin-bottom:0">좋아요, 그렇게 해 봐요.</div>
       </div>
     </div>
 
@@ -407,8 +421,8 @@ footer{background:var(--night);color:#7d8296;font-size:14px;padding:28px 0;borde
     <div class="frow">
       <div>
         <div class="day"><span class="sn">4</span>소재를 받으면 <span class="who me">대표님이 하는 일</span></div>
-        <h3>확인하고 고르시면, 광고로 등록합니다</h3>
-        <p>대표님이 확인한 소재만 나갑니다. 예산과 집행은 대표님이 정합니다.</p>
+        <h3>컨펌해 주시면, 광고로 등록합니다</h3>
+        <p>만든 소재를 보여 드리고 컨펌을 요청합니다. 대표님이 고른 소재만 나갑니다. 예산과 집행은 대표님이 정합니다.</p>
       </div>
       <div class="mock"><span class="ex">예시</span>
         <div class="thumbs" style="grid-template-columns:repeat(4,1fr);max-width:420px">
@@ -424,8 +438,8 @@ footer{background:var(--night);color:#7d8296;font-size:14px;padding:28px 0;borde
     <div class="frow">
       <div>
         <div class="day"><span class="sn">5</span>10일 차 <span class="who ad">애드윈이 하는 일</span></div>
-        <h3>결과를 보고서로 정리해 드립니다</h3>
-        <p>숫자를 확인해서 무엇이 통했는지 정리하고, 다음 10일에 할 일을 제안합니다. 그리고 다시 1일 차로 돌아갑니다.</p>
+        <h3>데이터를 분석해서 먼저 보고합니다</h3>
+        <p>숫자를 확인해서 무엇이 통했는지 보고하고, 다음 계획을 제안합니다. 중간에 이상이 보이면 바로 알려 드립니다.</p>
       </div>
       <div class="mock"><span class="ex">예시</span>
         <div class="doc">
@@ -476,7 +490,7 @@ footer{background:var(--night);color:#7d8296;font-size:14px;padding:28px 0;borde
       <div class="col on">
         <div class="h">애드윈이 합니다</div>
         <h3>실행하는 일 전부</h3>
-        <ul><li>경쟁 브랜드 광고 조사</li><li>이미지 광고 소재 만들기</li><li>소재에 들어갈 문구 쓰기</li><li>확인받은 소재를 광고로 등록</li><li>광고 수치 확인</li><li>결과 보고서 쓰기</li></ul>
+        <ul><li>경쟁 브랜드 광고 조사</li><li>광고 계획 제안</li><li>이미지 광고 소재 만들기</li><li>소재에 들어갈 문구 쓰기</li><li>확인받은 소재를 광고로 등록</li><li>광고 수치 확인</li><li>결과 보고서 쓰기</li></ul>
       </div>
       <div class="col me">
         <div class="h">대표님이 정합니다</div>
@@ -512,7 +526,7 @@ footer{background:var(--night);color:#7d8296;font-size:14px;padding:28px 0;borde
       <div class="side on">
         <div class="h">애드윈과 함께</div>
         <h3>대표님에게 남는 일</h3>
-        <ul><li>카카오톡으로 할 일 말씀하기</li><li>받은 소재 확인하고 고르기</li><li>보고서를 읽고 다음 방향 정하기</li></ul>
+        <ul><li>광고 계획 보고 방향 정하기</li><li>받은 소재 컨펌하기</li><li>보고서를 읽고 다음 방향 정하기</li></ul>
       </div>
     </div>
     <div class="mid">
@@ -677,6 +691,8 @@ footer{background:var(--night);color:#7d8296;font-size:14px;padding:28px 0;borde
 <script>
 // 신청을 저장하는 주소 (구글 스프레드시트 "애드윈 사전 신청 (랜딩)")
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbyKULDq-nIaNQbBk37QTeTIjdHrn76mkEyUh3ChsXPEfV8Z9Mn0TUbPEHlffp1PaxKlpQ/exec";
+
+[...document.getElementById("thread").children].slice(1).forEach((el, i) => { el.style.animationDelay = (0.4 + i * 0.7) + "s"; });
 
 const dock = document.getElementById("dock");
 if ("IntersectionObserver" in window) {
