@@ -242,6 +242,28 @@ form .btn{width:100%;justify-content:center}
 /* 단계 번호 */
 .frow .sn{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;align-items:center;justify-content:center;font-size:14px;font-weight:800}
 .doc .dr b{flex:1;font-weight:500;color:#3d4252}
+/* 한 바퀴 */
+.loop{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:32px 0 0;padding:0;list-style:none}
+.loop li{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700}
+.loop li span{border-radius:999px;padding:9px 16px;background:var(--lav);color:var(--blue)}
+.loop li.me span{background:var(--peach);color:#7a3413}
+.loop li::after{content:"→";color:#b3b8c8;font-weight:500}
+.loop li:last-child::after{content:"↻ 다시 처음으로";font-size:14px;color:var(--gray)}
+.loopkey{font-size:14px;color:var(--gray);margin:12px 0 0}
+.loopkey b{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 6px 0 0;vertical-align:middle}
+.frow:first-of-type{margin-top:36px}
+/* 걱정 두 가지 */
+.pcard ol{margin:16px 0 0;padding:0;list-style:none;counter-reset:c}
+.pcard ol li{counter-increment:c;display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:16px}
+.pcard ol li::before{content:counter(c);flex:none;width:24px;height:24px;border-radius:50%;background:var(--lav);color:var(--blue);font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+/* 맡는 범위 */
+.scope{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.scope .col{background:#fff}
+.scope .col.on{background:var(--ink)}
+.scope .col.me{background:var(--peach);border-color:var(--peach)}
+.scope .col.me .h{color:#7a3413}
+.scope .col.me li{border-top-color:rgba(14,16,22,.12)}
+
 /* 중간 신청 */
 .mid{margin-top:44px;background:var(--lav);border-radius:24px;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .mid strong{font-size:20px;letter-spacing:-.02em}
@@ -262,7 +284,9 @@ footer{background:var(--night);color:#7d8296;font-size:14px;padding:28px 0;borde
   .hero{padding:118px 0 76px}
   .hero .wrap,.apply .wrap,.note .box{grid-template-columns:1fr;gap:40px}
   .thread{transform:none}
-  .two,.steps,.cmp,.ba,.innums{grid-template-columns:1fr}
+  .two,.steps,.cmp,.ba,.innums,.scope{grid-template-columns:1fr}
+  .loop li{font-size:14px}
+  .loop li span{padding:7px 12px}
   .frow{grid-template-columns:1fr;gap:20px;padding:30px 0}
   .gets{grid-template-columns:1fr 1fr;gap:10px}
   .get{padding:20px}
@@ -326,7 +350,16 @@ footer{background:var(--night);color:#7d8296;font-size:14px;padding:28px 0;borde
   <div class="wrap">
     <p class="eyebrow">이렇게 씁니다</p>
     <h2>카톡 한 줄로 맡기고,<br>10일마다 결과물을 받습니다</h2>
-    <p class="desc">대표님이 하실 일은 두 가지입니다. 말씀하시기, 그리고 확인하시기. 설치하거나 배울 것은 없습니다.</p>
+    <p class="desc">조사, 제작, 등록, 보고가 따로 움직이지 않습니다. 10일을 한 바퀴로, 하나의 흐름으로 이어서 합니다.</p>
+    <ol class="loop" aria-label="10일 한 바퀴">
+      <li class="me"><span>맡기기</span></li>
+      <li><span>경쟁 광고 조사</span></li>
+      <li><span>소재와 문구 제작</span></li>
+      <li class="me"><span>확인</span></li>
+      <li><span>광고 등록</span></li>
+      <li><span>숫자 확인과 보고</span></li>
+    </ol>
+    <p class="loopkey"><b style="background:var(--peach)"></b>대표님이 하는 일 &nbsp; <b style="background:var(--lav)"></b>애드윈이 하는 일</p>
 
     <div class="frow">
       <div>
@@ -401,6 +434,59 @@ footer{background:var(--night);color:#7d8296;font-size:14px;padding:28px 0;borde
           <div class="dr"><span>반응이 낮았던 소재</span><b>성분을 설명한 소재</b></div>
           <div class="dr"><span>다음 10일에 할 일</span><b>구매평 소재를 더 만들어 비교</b></div>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">자주 듣는 걱정</p>
+    <h2>우리 브랜드답게 만들어 주나요?<br>요즘 흐름은 반영되나요?</h2>
+    <div class="two">
+      <div class="pcard">
+        <div class="k">브랜드 메시지</div>
+        <h3>브랜드가 정한 말만 씁니다</h3>
+        <p>애드윈이 메시지를 새로 지어내지 않습니다. 브랜드가 이미 하고 있는 이야기에서 출발합니다.</p>
+        <ol>
+          <li>시작할 때 제품 정보와 브랜드가 쓰는 표현, 쓰면 안 되는 표현을 받습니다.</li>
+          <li>헷갈리는 내용은 만들기 전에 대표님께 먼저 여쭙니다.</li>
+          <li>대표님이 확인한 소재만 나갑니다.</li>
+        </ol>
+      </div>
+      <div class="pcard">
+        <div class="k">트렌드</div>
+        <h3>10일마다 지금 나가고 있는 광고를 다시 봅니다</h3>
+        <p>감으로 유행을 따라가지 않습니다. 실제로 게재 중인 광고에서 확인한 것만 반영합니다.</p>
+        <ol>
+          <li>매번 경쟁 브랜드가 지금 게재 중인 광고를 조사합니다.</li>
+          <li>자주 보이는 소구점과 형식을 정리해 소재에 반영합니다.</li>
+          <li>10일 결과를 보고 통한 것은 늘리고, 안 통한 것은 뺍니다.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="jobs">
+  <div class="wrap">
+    <p class="eyebrow">맡는 범위</p>
+    <h2>어디까지 해 주는지<br>분명하게 말씀드립니다</h2>
+    <div class="scope">
+      <div class="col on">
+        <div class="h">애드윈이 합니다</div>
+        <h3>실행하는 일 전부</h3>
+        <ul><li>경쟁 브랜드 광고 조사</li><li>이미지 광고 소재 만들기</li><li>소재에 들어갈 문구 쓰기</li><li>확인받은 소재를 광고로 등록</li><li>광고 수치 확인</li><li>결과 보고서 쓰기</li></ul>
+      </div>
+      <div class="col me">
+        <div class="h">대표님이 정합니다</div>
+        <h3>방향과 결정</h3>
+        <ul><li>이번에 무엇을 알릴지</li><li>어떤 소재를 내보낼지</li><li>예산과 집행</li><li>브랜드가 하고 싶은 이야기</li></ul>
+      </div>
+      <div class="col">
+        <div class="h">하지 않습니다</div>
+        <h3>약속하지 않는 것</h3>
+        <ul><li>매출이나 광고 성과 보장</li><li>승인 없는 예산 변경</li><li>승인 없이 광고 켜고 끄기</li><li>확인받지 않은 소재 내보내기</li></ul>
       </div>
     </div>
   </div>
@@ -508,20 +594,11 @@ footer{background:var(--night);color:#7d8296;font-size:14px;padding:28px 0;borde
 </section>
 
 <section>
-  <div class="wrap box">
+  <div class="wrap" style="max-width:860px">
     <div>
       <p class="eyebrow">지금의 애드윈</p>
       <blockquote>지금은 뷰티 브랜드 두 곳과 함께 일하고 있습니다. 제가 직접 주니어 마케터로 일하면서, 반복되는 일부터 에이전트로 바꿔 가고 있습니다.</blockquote>
       <div class="by">리베라 대표 김규태</div>
-    </div>
-    <div>
-      <p class="eyebrow">약속하는 것과 하지 않는 것</p>
-      <ul class="never">
-        <li><b>✓</b><span>맡기신 일을 해내는 것을 약속합니다.</span></li>
-        <li><b>✓</b><span>결과물은 내부에서 먼저 확인하고, 대표님 확인을 받은 뒤에 나갑니다.</span></li>
-        <li><b>–</b><span>매출이나 광고 성과는 약속하지 않습니다.</span></li>
-        <li><b>–</b><span>승인 없이 예산을 바꾸거나 광고를 켜고 끄지 않습니다.</span></li>
-      </ul>
     </div>
   </div>
 </section>
