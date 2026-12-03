@@ -742,6 +742,16 @@ footer{background:var(--night);color:#7d8296;font-size:14px;padding:28px 0;borde
 // 신청을 저장하는 주소 (구글 스프레드시트 "애드윈 사전 신청 (랜딩)")
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbyKULDq-nIaNQbBk37QTeTIjdHrn76mkEyUh3ChsXPEfV8Z9Mn0TUbPEHlffp1PaxKlpQ/exec";
 
+// 방문 기록: 버전별 방문 수를 세기 위해 익명 번호만 보낸다. 주소에 ?me=1 을 붙여 한 번 열면 그 기기는 세지 않는다.
+(function(){try{
+  var q=new URLSearchParams(location.search);
+  if(q.get("me")==="1") localStorage.setItem("adwin_me","1");
+  if(localStorage.getItem("adwin_me")==="1"||navigator.webdriver||location.protocol==="file:") return;
+  var id=localStorage.getItem("adwin_vid");
+  if(!id){id=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("adwin_vid",id);}
+  fetch(ENDPOINT,{method:"POST",mode:"no-cors",body:new URLSearchParams({type:"view",page:location.href,vid:id,ref:document.referrer})});
+}catch(e){}})();
+
 [...document.getElementById("thread").children].slice(1).forEach((el, i) => { el.style.animationDelay = (0.4 + i * 0.7) + "s"; });
 
 const dock = document.getElementById("dock");
