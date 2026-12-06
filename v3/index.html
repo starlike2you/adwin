@@ -168,6 +168,9 @@ fieldset{border:0;padding:0;margin:0}
 .f .checks label span{color:var(--ink)}
 .checks input:checked + span{background:var(--ink);color:#fff;border-color:var(--ink)}
 .checks input:focus-visible + span{outline:2px solid var(--blue);outline-offset:2px}
+.grp{font-size:13px;font-weight:700;color:#6b7186;margin:14px 0 8px}
+.grp:first-of-type{margin-top:4px}
+.grp em{font-style:normal;font-weight:500;color:#9aa0b4;margin-left:6px}
 .agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--gray);margin:6px 0 20px}
 .agree input{margin-top:4px;width:18px;height:18px;flex:none}
 form .btn{width:100%;justify-content:center}
@@ -493,10 +496,33 @@ footer{background:var(--night);color:#7d8296;font-size:14px;padding:28px 0;borde
       <div class="f">
         <fieldset>
           <legend>만들고 싶은 콘텐츠 (여러 개 선택 가능)</legend>
+          <p class="grp">AI 모델 <em>우리 브랜드만 쓰는 AI 모델을 정해 두고 모든 콘텐츠에 씁니다</em></p>
           <div class="checks">
-            <label><input type="checkbox" name="task" value="광고 콘텐츠"><span>광고 콘텐츠</span></label>
-            <label><input type="checkbox" name="task" value="SNS 콘텐츠"><span>SNS 콘텐츠</span></label>
+            <label><input type="checkbox" name="task" value="브랜드 전용 AI 모델"><span>브랜드 전용 AI 모델</span></label>
+          </div>
+          <p class="grp">광고</p>
+          <div class="checks">
+            <label><input type="checkbox" name="task" value="메타·인스타 광고 이미지"><span>메타·인스타 광고 이미지</span></label>
+            <label><input type="checkbox" name="task" value="스토리·릴스 세로 광고"><span>스토리·릴스 세로 광고</span></label>
+            <label><input type="checkbox" name="task" value="광고 문구"><span>광고 문구</span></label>
+          </div>
+          <p class="grp">SNS</p>
+          <div class="checks">
+            <label><input type="checkbox" name="task" value="인스타그램 피드 게시물"><span>인스타그램 피드 게시물</span></label>
+            <label><input type="checkbox" name="task" value="카드뉴스"><span>카드뉴스</span></label>
+            <label><input type="checkbox" name="task" value="릴스·숏폼 영상"><span>릴스·숏폼 영상</span></label>
+            <label><input type="checkbox" name="task" value="프로필·하이라이트 커버"><span>프로필·하이라이트 커버</span></label>
+          </div>
+          <p class="grp">쇼핑몰</p>
+          <div class="checks">
             <label><input type="checkbox" name="task" value="상세페이지 이미지"><span>상세페이지 이미지</span></label>
+            <label><input type="checkbox" name="task" value="대표·썸네일 이미지"><span>대표·썸네일 이미지</span></label>
+            <label><input type="checkbox" name="task" value="제품 사용 장면 (텍스처·발림)"><span>제품 사용 장면 (텍스처·발림)</span></label>
+            <label><input type="checkbox" name="task" value="이벤트·프로모션 배너"><span>이벤트·프로모션 배너</span></label>
+          </div>
+          <p class="grp">해외</p>
+          <div class="checks">
+            <label><input type="checkbox" name="task" value="해외 판매용 콘텐츠 (영어 등)"><span>해외 판매용 콘텐츠 (영어 등)</span></label>
           </div>
           <input id="etc" name="etc" type="text" placeholder="목록에 없는 콘텐츠는 여기에 직접 적어 주세요" style="margin-top:12px">
         </fieldset>
